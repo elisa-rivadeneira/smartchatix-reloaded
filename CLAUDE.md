@@ -283,3 +283,26 @@ Este comando:
 
 **NUNCA hacer push sin verificar el build de producción.**
 
+## 🔒 CRÍTICO: Seguridad en pagos, login y datos sensibles
+
+**Contexto:** En sept. 2026 se encontraron y corrigieron bugs críticos en `/api/payment/charge` (Culqi) y `/api/payment/paypal/capture` — ambos endpoints confiaban en datos que mandaba el navegador (monto, moneda, estado de "pago exitoso", flag `demo_mode`) sin verificarlos contra una fuente de verdad del servidor. Resultado: cualquiera podía inscribirse gratis en cualquier curso, o resetear la contraseña de un alumno real, con una sola petición desde la consola del navegador — sin tocar Culqi ni PayPal para nada.
+
+**Regla:** cada vez que se toque código de pagos, login/autenticación, tokens, creación de usuarios, inscripciones, o cualquier endpoint que reciba dinero o contraseñas:
+
+1. **Preguntarse explícitamente:** *"¿qué pasa si alguien manda esta petición directo (sin pasar por el frontend), cambiando los valores del body?"* — cualquier campo que decide dinero, éxito de pago, rol o permisos debe verificarse en el servidor, nunca confiar en lo que dice el cliente.
+2. **Nunca aceptar como verdad:** montos, monedas, flags tipo `demo_mode`/`test_mode`, ni "el pago fue exitoso" — todo eso se valida contra la base de datos (precio real del curso) o contra una llamada servidor-a-servidor real a la pasarela de pago (Culqi/PayPal), nunca contra lo que mande el body del request.
+3. **`npm run build` no es suficiente.** Valida que el código compile y funcione, no que sea seguro. Son chequeos distintos.
+4. **Periódicamente**, y siempre que el usuario pregunte algo como *"¿qué tan seguros estamos?"*, hacer una revisión real (leer el código como atacante, probar peticiones directas con curl/consola del navegador si el usuario lo autoriza) en vez de solo confirmar que "el candadito HTTPS está puesto".
+5. Antes de dar por cerrado un fix de seguridad, si es posible, **reproducir el fallo primero** (probarlo en vivo con autorización del dueño del sitio) y confirmar después que el fix lo bloquea — no basta con leer el código y asumir que ya funciona.
+
+## ⚠️ Fórmula de precio USD de PayPal duplicada en 3 lugares (comprar-grabado)
+
+**Dónde:** `src/app/comprar-grabado/page.tsx` — la fórmula `curso.priceGrabadoUsd || (curso.priceGrabado / 3.80)` aparece copiada en **3 sitios**:
+1. `amount` del primer `PayPalButton` (~línea 792-806) — el monto real que se le cobra al alumno.
+2. `amount` del segundo `PayPalButton` (~línea 1235-1249) — mismo cobro real, duplicado.
+3. `getPayPalUsdAmount()` (~línea 65-72) — **no cobra nada**, solo se usa después del pago para reportarle el monto correcto en USD al evento `Purchase` del Pixel de Facebook (PayPal siempre cobra en USD aunque la página muestre soles, así que no se puede usar `getPrice()`/`currency` ahí).
+
+**Por qué sigue así:** se detectó la duplicación pero el sitio está en producción y esta parte toca pagos reales — se decidió NO refactorizar a una función única por ahora para no arriesgar el flujo de pago que ya funciona bien.
+
+**Regla:** si en algún momento cambia cómo se calcula el precio en USD (el tipo de cambio fijo `3.80`, o la lógica de `priceGrabadoUsd`), hay que actualizar **los 3 lugares a la vez**. Si vas a tocar uno de los tres por otra razón, aprovecha para avisar al usuario de los otros dos.
+

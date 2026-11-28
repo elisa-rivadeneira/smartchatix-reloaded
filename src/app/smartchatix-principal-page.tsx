@@ -404,7 +404,19 @@ export default function SmartChatixPrincipalPage() {
                           </span>
                         )}
                       </>
-                    ) : null}
+                    ) : (
+                      // Cursos sin precio fijo (ej. precio según número de asistentes): se cotiza aparte.
+                      <span style={{
+                        fontWeight: '600',
+                        fontSize: '0.9rem',
+                        color: colors.primary,
+                        backgroundColor: colors.gray[100],
+                        padding: '4px 12px',
+                        borderRadius: '6px'
+                      }}>
+                        Cotiza aquí
+                      </span>
+                    )}
                   </div>
                 </div>
 

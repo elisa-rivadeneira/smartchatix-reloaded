@@ -2,6 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   allowedDevOrigins: ['192.168.18.49'],
+  output: 'standalone',
 
   // Deshabilitar cache en desarrollo para evitar problemas
   onDemandEntries: {

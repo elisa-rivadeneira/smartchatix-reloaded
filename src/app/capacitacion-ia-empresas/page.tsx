@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import {
   ArrowRight,
-  Play,
   Building2,
   Laptop,
   Users2,
@@ -16,20 +15,10 @@ import {
   Hammer,
   Hourglass,
   Rocket,
-  ExternalLink,
   CheckCircle2,
-  FileText,
-  LayoutDashboard,
-  UserCheck,
-  Calculator,
-  FolderCog,
   Sparkles,
-  Target,
   Compass,
-  HeartHandshake,
   Award,
-  Cog,
-  Repeat,
   Linkedin,
   Youtube,
   Instagram,
@@ -60,7 +49,6 @@ const NAV_LINKS = [
   { label: 'La experiencia', href: '#experiencia' },
   { label: 'Soluciones', href: '#soluciones' },
   { label: 'Para empresas', href: '#empresas' },
-  { label: 'Preguntas', href: '#preguntas' },
 ];
 
 const HERO_FEATURES = [
@@ -86,7 +74,7 @@ const HERO_MOBILE_STEPS = [
 ];
 
 const PROCESS_STEPS = [
-  { num: '01', color: 'var(--blue)', Icon: Lightbulb, title: 'Prompting estructurado', desc: 'C.R.E.A.R. + primera app estática generada con IA.' },
+  { num: '01', color: 'var(--blue)', Icon: Lightbulb, title: 'Prompting estructurado', desc: 'C.R.E.A.R. + primera app estática generada con Claude Code.' },
   { num: '02', color: 'var(--violet)', Icon: Code2, title: 'Estructura de una app', desc: 'Páginas, componentes, secciones — sin jerga técnica.' },
   { num: '03', color: 'var(--fuchsia)', Icon: MousePointer2, title: 'Interactividad', desc: 'Formularios, botones, validaciones simples.' },
   { num: '04', color: 'var(--orange)', Icon: GitBranch, title: 'Git, GitHub y deploy a Producción', desc: 'Repositorio, commit, conexión a Vercel y primer deploy en vivo, todo en una sesión más larga.' },
@@ -99,173 +87,6 @@ const PROCESS_FEATURES = [
   { Icon: Users2, color: 'var(--violet)', bg: 'rgba(123, 47, 247, 0.12)', title: 'Acompañamiento experto', desc: 'De principio a fin.' },
   { Icon: BarChart3, color: 'var(--fuchsia)', bg: 'rgba(230, 25, 179, 0.12)', title: 'Resultados reales', desc: 'Aplicaciones que tu equipo puede usar.' },
 ];
-
-type DeptKey = 'ventas' | 'operaciones' | 'rrhh' | 'finanzas' | 'administracion' | 'otros';
-
-const DEPARTMENTS: Record<DeptKey, {
-  label: string;
-  appName: string;
-  Icon: any;
-  sidebar: string[];
-  features: { Icon: any; title: string; desc: string }[];
-  mainTitle: string;
-  fields: { label: string; placeholder: string }[];
-  buttonText: string;
-  previewCompany: string;
-  previewRows: { label: string; qty: string; price: string }[];
-  previewTotal: string;
-}> = {
-  ventas: {
-    label: 'Ventas',
-    appName: 'SmartVentas',
-    Icon: FileText,
-    sidebar: ['Inicio', 'Cotizaciones', 'Clientes', 'Reportes', 'Configuración'],
-    features: [
-      { Icon: FileText, title: 'Generador de cotizaciones', desc: 'Crea cotizaciones personalizadas en segundos.' },
-      { Icon: Target, title: 'Análisis de clientes', desc: 'Analiza datos y encuentra nuevas oportunidades.' },
-      { Icon: Sparkles, title: 'Asistente comercial', desc: 'Responde consultas y genera propuestas.' },
-    ],
-    mainTitle: 'Nueva cotización',
-    fields: [
-      { label: 'Cliente', placeholder: 'Selecciona un cliente…' },
-      { label: 'Productos', placeholder: 'Busca o selecciona productos…' },
-      { label: 'Mensaje personalizado', placeholder: 'Agrega un mensaje (opcional)…' },
-    ],
-    buttonText: 'Generar con IA',
-    previewCompany: 'ACME',
-    previewRows: [
-      { label: 'Consultoría IA', qty: '1', price: '$1,300' },
-      { label: 'Implementación', qty: '1', price: '$2,800' },
-      { label: 'Soporte (3 meses)', qty: '1', price: '$500' },
-    ],
-    previewTotal: '$4,600',
-  },
-  operaciones: {
-    label: 'Operaciones',
-    appName: 'SmartOps',
-    Icon: LayoutDashboard,
-    sidebar: ['Inicio', 'Dashboard', 'Solicitudes', 'Procesos', 'Configuración'],
-    features: [
-      { Icon: LayoutDashboard, title: 'Dashboard operativo', desc: 'Visualiza el estado de tus procesos en tiempo real.' },
-      { Icon: Cog, title: 'Gestión de solicitudes', desc: 'Centraliza y da seguimiento a cada solicitud.' },
-      { Icon: Repeat, title: 'Control de procesos', desc: 'Detecta cuellos de botella antes de que sean un problema.' },
-    ],
-    mainTitle: 'Nueva solicitud',
-    fields: [
-      { label: 'Área solicitante', placeholder: 'Selecciona un área…' },
-      { label: 'Tipo de solicitud', placeholder: 'Selecciona un tipo…' },
-      { label: 'Prioridad', placeholder: 'Agrega una prioridad…' },
-    ],
-    buttonText: 'Procesar con IA',
-    previewCompany: 'Planta 02',
-    previewRows: [
-      { label: 'Solicitudes abiertas', qty: '—', price: '12' },
-      { label: 'En proceso', qty: '—', price: '5' },
-      { label: 'Completadas (mes)', qty: '—', price: '48' },
-    ],
-    previewTotal: '87% a tiempo',
-  },
-  rrhh: {
-    label: 'RRHH',
-    appName: 'SmartTalent',
-    Icon: UserCheck,
-    sidebar: ['Inicio', 'Candidatos', 'Documentos', 'Colaboradores', 'Configuración'],
-    features: [
-      { Icon: UserCheck, title: 'Evaluador de CV', desc: 'Filtra y prioriza candidatos según el perfil que buscas.' },
-      { Icon: FileText, title: 'Generador de documentos', desc: 'Crea contratos y comunicados en minutos.' },
-      { Icon: HeartHandshake, title: 'Asistente interno', desc: 'Responde preguntas frecuentes del equipo.' },
-    ],
-    mainTitle: 'Evaluar candidato',
-    fields: [
-      { label: 'Puesto', placeholder: 'Selecciona un puesto…' },
-      { label: 'CV del candidato', placeholder: 'Sube o pega el CV…' },
-      { label: 'Criterios clave', placeholder: 'Agrega criterios (opcional)…' },
-    ],
-    buttonText: 'Evaluar con IA',
-    previewCompany: 'Candidato',
-    previewRows: [
-      { label: 'Experiencia relevante', qty: '—', price: 'Alta' },
-      { label: 'Match con el puesto', qty: '—', price: '92%' },
-      { label: 'Disponibilidad', qty: '—', price: 'Inmediata' },
-    ],
-    previewTotal: 'Recomendado',
-  },
-  finanzas: {
-    label: 'Finanzas',
-    appName: 'SmartFinanzas',
-    Icon: Calculator,
-    sidebar: ['Inicio', 'Reportes', 'Calculadoras', 'Datos', 'Configuración'],
-    features: [
-      { Icon: Calculator, title: 'Analizador de datos', desc: 'Convierte hojas de cálculo en información clara.' },
-      { Icon: FileText, title: 'Reportes', desc: 'Genera reportes financieros listos para presentar.' },
-      { Icon: Target, title: 'Calculadoras', desc: 'Herramientas a medida para tus propios cálculos.' },
-    ],
-    mainTitle: 'Nuevo reporte',
-    fields: [
-      { label: 'Periodo', placeholder: 'Selecciona un periodo…' },
-      { label: 'Fuente de datos', placeholder: 'Selecciona una fuente…' },
-      { label: 'Notas', placeholder: 'Agrega notas (opcional)…' },
-    ],
-    buttonText: 'Generar con IA',
-    previewCompany: 'Resumen',
-    previewRows: [
-      { label: 'Ingresos', qty: '—', price: '$18,400' },
-      { label: 'Gastos', qty: '—', price: '$11,200' },
-      { label: 'Margen', qty: '—', price: '39%' },
-    ],
-    previewTotal: '$7,200',
-  },
-  administracion: {
-    label: 'Administración',
-    appName: 'SmartAdmin',
-    Icon: FolderCog,
-    sidebar: ['Inicio', 'Documentos', 'Información', 'Asistentes', 'Configuración'],
-    features: [
-      { Icon: FolderCog, title: 'Automatización documental', desc: 'Organiza y clasifica documentos automáticamente.' },
-      { Icon: LayoutDashboard, title: 'Gestión de información', desc: 'Centraliza datos dispersos en un solo lugar.' },
-      { Icon: Sparkles, title: 'Asistentes internos', desc: 'Resuelve consultas administrativas al instante.' },
-    ],
-    mainTitle: 'Nuevo documento',
-    fields: [
-      { label: 'Tipo de documento', placeholder: 'Selecciona un tipo…' },
-      { label: 'Área', placeholder: 'Selecciona un área…' },
-      { label: 'Instrucciones', placeholder: 'Agrega instrucciones (opcional)…' },
-    ],
-    buttonText: 'Generar con IA',
-    previewCompany: 'Archivo',
-    previewRows: [
-      { label: 'Documentos procesados', qty: '—', price: '134' },
-      { label: 'Pendientes de revisión', qty: '—', price: '6' },
-      { label: 'Tiempo ahorrado', qty: '—', price: '18h' },
-    ],
-    previewTotal: 'Al día',
-  },
-  otros: {
-    label: 'Otros',
-    appName: 'SmartFlow',
-    Icon: Sparkles,
-    sidebar: ['Inicio', 'Tu proceso', 'Configuración'],
-    features: [
-      { Icon: Compass, title: 'Soluciones adaptadas', desc: 'A las necesidades específicas de tu equipo.' },
-      { Icon: Sparkles, title: 'Construido en la sesión', desc: 'Partimos de un problema real que tú nos cuentas.' },
-      { Icon: Target, title: 'Con foco en tu proceso', desc: 'No una plantilla genérica, sino tu propio caso.' },
-    ],
-    mainTitle: 'Tu proceso',
-    fields: [
-      { label: 'Problema a resolver', placeholder: 'Cuéntanos el caso…' },
-      { label: 'Área involucrada', placeholder: 'Selecciona un área…' },
-      { label: 'Resultado esperado', placeholder: 'Agrega el objetivo…' },
-    ],
-    buttonText: 'Construir con IA',
-    previewCompany: 'Tu equipo',
-    previewRows: [
-      { label: 'Definido en sesión', qty: '—', price: '—' },
-      { label: 'Construido con IA', qty: '—', price: '—' },
-      { label: 'Listo para publicar', qty: '—', price: '—' },
-    ],
-    previewTotal: 'A tu medida',
-  },
-};
 
 const BUSINESS_BENEFITS = [
   'Metodología enfocada en resultados',
@@ -343,7 +164,6 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
 
 export default function AiBuildLabPage() {
   const [scrolled, setScrolled] = React.useState(false);
-  const [activeDept, setActiveDept] = React.useState<DeptKey>('ventas');
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -351,8 +171,6 @@ export default function AiBuildLabPage() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const dept = DEPARTMENTS[activeDept];
 
   return (
     <div className={styles.page}>
@@ -413,9 +231,9 @@ export default function AiBuildLabPage() {
               Una experiencia práctica donde tus colaboradores diseñan, construyen y publican aplicaciones que resuelven problemas reales de tu empresa.
             </p>
             <div className={styles.heroActions}>
-              <Link href="#empresas" className={styles.btnPrimary}>
+              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
                 Quiero llevar AI Build Lab a mi empresa <ArrowRight size={17} />
-              </Link>
+              </a>
 
             </div>
             <div className={styles.heroFeatureRow}>
@@ -493,7 +311,7 @@ export default function AiBuildLabPage() {
           </div>
 
           <Reveal delay={0.15}>
-            <div style={{ marginTop: '3rem' }} className={styles.paradigmVisual}>
+            <div id="soluciones" style={{ marginTop: '3rem' }} className={styles.paradigmVisual}>
               <ApplicationGallery3D />
             </div>
           </Reveal>
@@ -510,8 +328,11 @@ export default function AiBuildLabPage() {
               <h2 className={styles.processTitle}>
                 De una idea<br />a una <span className={styles.brandText}>aplicación real.</span>
               </h2>
+              <div className={styles.processToolTag}>
+                <Sparkles size={14} /> Con Claude Code, el asistente de IA para programar
+              </div>
               <p className={styles.processText}>
-                En 6 sesiones, tu equipo convierte problemas reales en soluciones funcionales utilizando IA como copiloto.
+                En 6 sesiones, tu equipo convierte problemas reales en soluciones funcionales usando <strong className={styles.processHighlight}>Claude Code</strong> como copiloto de desarrollo.
               </p>
 
               <div className={styles.processTimeline}>
@@ -525,6 +346,7 @@ export default function AiBuildLabPage() {
                       <step.Icon size={20} />
                     </div>
                     <div>
+                      <div className={styles.processStepMeta} style={{ color: step.color }}>Sesión {step.num}</div>
                       <div className={styles.processStepTitle}>{step.title}</div>
                       <div className={styles.processStepDesc}>{step.desc}</div>
                     </div>
@@ -562,46 +384,6 @@ export default function AiBuildLabPage() {
                 </div>
               </div>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* DEPARTMENTS — sección blanca */}
-      <section id="soluciones" className={`${styles.section} ${styles.sectionWhite}`}>
-        <div className={styles.inner}>
-          <div className={styles.deptHeader}>
-            <div className={styles.eyebrow}>Aplicaciones por departamento</div>
-            <h2 className={styles.deptTitle}>Soluciones para cada departamento.</h2>
-            <p className={styles.deptText}>Cada equipo puede construir herramientas adaptadas a sus propios procesos y necesidades.</p>
-          </div>
-
-          <div className={styles.deptTabs}>
-            {(Object.keys(DEPARTMENTS) as DeptKey[]).map((key) => (
-              <button
-                type="button"
-                key={key}
-                onClick={() => setActiveDept(key)}
-                className={`${styles.deptTab} ${activeDept === key ? styles.deptTabActive : ''}`}
-              >
-                {DEPARTMENTS[key].label}
-              </button>
-            ))}
-          </div>
-
-          <div className={styles.deptContentGrid}>
-            <div className={styles.deptFeatureList}>
-              {dept.features.map((f, i) => (
-                <div key={i} className={styles.deptFeatureItem}>
-                  <div className={styles.deptFeatureIcon}><f.Icon size={19} /></div>
-                  <div>
-                    <div className={styles.deptFeatureTitle}>{f.title}</div>
-                    <div className={styles.deptFeatureDesc}>{f.desc}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <AppMockup dept={dept} />
           </div>
         </div>
       </section>
@@ -675,7 +457,7 @@ export default function AiBuildLabPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section id="preguntas" className={styles.finalCta}>
+      <section className={styles.finalCta}>
         <div className={styles.finalCtaBg} aria-hidden="true" />
         <div className={styles.finalCtaOverlay} aria-hidden="true" />
 
@@ -732,48 +514,5 @@ export default function AiBuildLabPage() {
         </div>
       </footer>
     </div>
-  );
-}
-
-function AppMockup({ dept }: { dept: (typeof DEPARTMENTS)[DeptKey] }) {
-  return (
-    <motion.div
-      key={dept.appName}
-      className={styles.appMockup}
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <div className={styles.appSidebar}>
-        <div className={styles.appSidebarBrand}><span className={styles.appSidebarDot} />{dept.appName}</div>
-        {dept.sidebar.map((item, i) => (
-          <div key={item} className={`${styles.appSidebarItem} ${i === 1 ? styles.appSidebarItemActive : ''}`}>
-            <dept.Icon size={13} /> {item}
-          </div>
-        ))}
-      </div>
-      <div className={styles.appMain}>
-        <h4>{dept.mainTitle}</h4>
-        {dept.fields.map((f) => (
-          <div key={f.label} className={styles.laptopField}>
-            <label>{f.label}</label>
-            <div className={styles.laptopFieldBox} />
-          </div>
-        ))}
-        <button type="button" className={styles.laptopMockBtn}><Sparkles size={12} style={{ marginRight: 6 }} />{dept.buttonText}</button>
-      </div>
-      <div className={styles.appPreview}>
-        <h4><ExternalLink size={13} /> Vista previa</h4>
-        <div style={{ fontSize: '0.72rem', color: '#7bb0ff', fontWeight: 700, marginBottom: 6 }}>{dept.previewCompany}</div>
-        <table className={styles.previewTable}>
-          <tbody>
-            {dept.previewRows.map((r) => (
-              <tr key={r.label}><td>{r.label}</td><td>{r.price}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <div className={styles.previewTotal}><span>Total</span><span>{dept.previewTotal}</span></div>
-      </div>
-    </motion.div>
   );
 }

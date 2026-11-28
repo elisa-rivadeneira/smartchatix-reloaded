@@ -65,7 +65,7 @@ const Header: React.FC<HeaderProps> = ({
       show: showServicios,
       children: [
         { name: 'Aulas Virtuales con IA', href: '/servicios/aulas-virtuales' },
-        { name: 'Capacitación de IA para Empresas', href: '/capacitacion-ia-empresas' },
+        { name: 'Claude para Empresas', href: '/claude-para-empresas' },
         { name: 'Alertas SEACE', href: '/servicios/alertas-seace' },
       ],
     },

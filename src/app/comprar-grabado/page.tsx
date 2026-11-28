@@ -9,6 +9,7 @@ import CulqiPaymentForm from '@/components/CulqiPaymentForm';
 import PayPalButton from '@/components/PayPalButton';
 import PayPalScriptProvider from '@/components/PayPalScriptProvider';
 import { useCurrency } from '@/hooks/useCurrency';
+import * as fbPixel from '@/lib/fbPixel';
 
 function ComprarGrabadoContent() {
   const searchParams = useSearchParams();
@@ -57,6 +58,17 @@ function ComprarGrabadoContent() {
     }
     const penPrice = curso.priceGrabado || 0;
     return typeof penPrice === 'number' ? penPrice : parseFloat(penPrice) || 0;
+  };
+
+  // Mismo cálculo que ya se usaba inline para el monto que se le manda a
+  // PayPal (que siempre cobra en USD, sin importar la moneda detectada) —
+  // se centraliza acá para poder reportarlo también al evento Purchase.
+  const getPayPalUsdAmount = () => {
+    if (!curso) return 0;
+    if (curso.priceGrabadoUsd && parseFloat(curso.priceGrabadoUsd) > 0) {
+      return parseFloat(curso.priceGrabadoUsd);
+    }
+    return Math.round(((curso.priceGrabado || 0) / 3.80) * 100) / 100;
   };
 
   const getOldPrice = () => {
@@ -805,6 +817,7 @@ function ComprarGrabadoContent() {
                         onSuccess={(data) => {
                           setPaymentSuccess(true);
                           setEnrollment(data.enrollment);
+                          fbPixel.purchase(getPayPalUsdAmount(), 'USD', [curso.slug]);
                         }}
                         onError={(error) => {
                           setPaymentError(error);
@@ -1045,6 +1058,7 @@ function ComprarGrabadoContent() {
                           onSuccess={(data) => {
                             setPaymentSuccess(true);
                             setEnrollment(data.enrollment);
+                            fbPixel.purchase(getPrice(), currency, [curso.slug]);
                           }}
                           onError={(error) => {
                             setPaymentError(error);
@@ -1246,6 +1260,7 @@ function ComprarGrabadoContent() {
                         onSuccess={(data) => {
                           setPaymentSuccess(true);
                           setEnrollment(data.enrollment);
+                          fbPixel.purchase(getPayPalUsdAmount(), 'USD', [curso.slug]);
                         }}
                         onError={(error) => {
                           setPaymentError(error);
