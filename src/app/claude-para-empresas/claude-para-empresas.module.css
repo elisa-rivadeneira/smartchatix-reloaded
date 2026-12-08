@@ -45,7 +45,7 @@
 .section { position: relative; padding: 5.5rem 6vw; max-width: 1280px; margin: 0 auto; }
 .sectionHeading { display: flex; align-items: center; gap: 0.9rem; justify-content: center; margin-bottom: 2.6rem; }
 .sectionHeadingLine { width: 30px; height: 2px; background: var(--orange); flex-shrink: 0; }
-.sectionHeadingText { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); }
+.sectionHeading .sectionHeadingText { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); }
 
 /* ---------------- navbar ---------------- */
 .navbar {

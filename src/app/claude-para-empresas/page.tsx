@@ -220,7 +220,7 @@ export default function ClaudeParaEmpresasPage() {
         <div className={styles.heroGrid}>
           <div>
             <motion.div initial="hidden" animate="visible" variants={reduce ? undefined : fadeUp} className={styles.heroEyebrow}>
-              <span className={styles.heroEyebrowLine} aria-hidden="true" />CURSO EMPRESARIAL
+              <span className={styles.heroEyebrowLine} aria-hidden="true" />CAPACITACIÓN EMPRESARIAL DE IA
             </motion.div>
             <motion.h1 initial="hidden" animate="visible" variants={reduce ? undefined : fadeUp} transition={{ delay: 0.15 }} className={styles.heroTitle}>
               Claude para Empresas
@@ -260,7 +260,7 @@ export default function ClaudeParaEmpresasPage() {
       <section id="programas" className={styles.section}>
         <Reveal className={styles.sectionHeading} variants={fadeUp}>
           <span className={styles.sectionHeadingLine} aria-hidden="true" />
-          <span className={styles.sectionHeadingText}>ELIGE EL PROGRAMA PARA TU EQUIPO</span>
+          <h2 className={styles.sectionHeadingText}>ELIGE EL PROGRAMA PARA TU EQUIPO</h2>
         </Reveal>
         <Reveal variants={fadeUp} className={styles.programsModality}>
           Presencial en tu oficina o virtual si estás en otra ciudad · Máximo 10 personas por grupo
@@ -314,7 +314,7 @@ export default function ClaudeParaEmpresasPage() {
       <section id="resultados" className={styles.section}>
         <Reveal className={styles.sectionHeading} variants={fadeUp}>
           <span className={styles.sectionHeadingLine} aria-hidden="true" />
-          <span className={styles.sectionHeadingText}>RESULTADOS REALES PARA TU EMPRESA</span>
+          <h2 className={styles.sectionHeadingText}>RESULTADOS REALES PARA TU EMPRESA</h2>
         </Reveal>
 
         <motion.div
@@ -337,7 +337,7 @@ export default function ClaudeParaEmpresasPage() {
       <section id="metodologia" className={styles.section}>
         <Reveal className={styles.sectionHeading} variants={fadeUp}>
           <span className={styles.sectionHeadingLine} aria-hidden="true" />
-          <span className={styles.sectionHeadingText}>CÓMO FUNCIONA (3 SESIONES)</span>
+          <h2 className={styles.sectionHeadingText}>CÓMO FUNCIONA (3 SESIONES)</h2>
         </Reveal>
 
         <motion.div
@@ -386,7 +386,7 @@ export default function ClaudeParaEmpresasPage() {
         <Reveal className={styles.quienEsContent} variants={fadeUp}>
           <div className={styles.sectionHeading}>
             <span className={styles.sectionHeadingLine} aria-hidden="true" />
-            <span className={styles.sectionHeadingText}>¿PARA QUIÉN ES?</span>
+            <h2 className={styles.sectionHeadingText}>¿PARA QUIÉN ES?</h2>
           </div>
           <ul className={styles.quienEsList}>
             {PARA_QUIEN_ES.map((it) => (
@@ -398,9 +398,23 @@ export default function ClaudeParaEmpresasPage() {
 
       {/* PREGUNTAS FRECUENTES */}
       <section id="preguntas" className={styles.section}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: FAQS.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            }),
+          }}
+        />
         <Reveal className={styles.sectionHeading} variants={fadeUp}>
           <span className={styles.sectionHeadingLine} aria-hidden="true" />
-          <span className={styles.sectionHeadingText}>PREGUNTAS FRECUENTES</span>
+          <h2 className={styles.sectionHeadingText}>PREGUNTAS FRECUENTES</h2>
         </Reveal>
 
         <div className={styles.faqList}>
@@ -443,7 +457,7 @@ export default function ClaudeParaEmpresasPage() {
         <Reveal className={styles.instructorContent} variants={fadeUp}>
           <div className={styles.sectionHeading}>
             <span className={styles.sectionHeadingLine} aria-hidden="true" />
-            <span className={styles.sectionHeadingText}>CONOCE A TU INSTRUCTORA</span>
+            <h2 className={styles.sectionHeadingText}>CONOCE A TU INSTRUCTORA</h2>
           </div>
           <h3 className={styles.instructorName}>{INSTRUCTOR.name}</h3>
           <p className={styles.instructorRole}>{INSTRUCTOR.role}</p>
