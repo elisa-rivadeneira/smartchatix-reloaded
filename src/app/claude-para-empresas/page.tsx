@@ -14,6 +14,8 @@ import {
   BarChart3,
   Menu,
   X,
+  Quote,
+  ChevronDown,
 } from 'lucide-react';
 import styles from './claude-para-empresas.module.css';
 
@@ -38,6 +40,8 @@ const NAV_LINKS = [
   { label: 'Resultados', href: '#resultados' },
   { label: 'Metodología', href: '#metodologia' },
   { label: 'Para quién es', href: '#para-quien-es' },
+  { label: 'Preguntas', href: '#preguntas' },
+  { label: 'Instructora', href: '#instructora' },
 ];
 
 const HERO_FEATURES = ['Informes profesionales', 'Atención al cliente y ventas', 'Herramientas propias (artefactos)', 'Mayor productividad'];
@@ -45,6 +49,7 @@ const HERO_FEATURES = ['Informes profesionales', 'Atención al cliente y ventas'
 const PROGRAMA_ESTANDAR = {
   title: 'Programa Estándar',
   sesiones: '3 Sesiones',
+  price: 'S/ 600',
   desc: 'Implementa Claude en tu equipo y logra resultados rápidos.',
   items: [
     'Uso estratégico de Claude en el trabajo diario',
@@ -56,6 +61,7 @@ const PROGRAMA_ESTANDAR = {
 const PROGRAMA_COMPLETO = {
   title: 'Programa Completo',
   sesiones: '4 Sesiones',
+  price: 'S/ 750',
   desc: 'Profundiza, integra y crea soluciones propias con Claude.',
   note: 'Todo lo del programa estándar, y además:',
   items: [
@@ -63,6 +69,18 @@ const PROGRAMA_COMPLETO = {
     'Integración con procesos de tu empresa',
     'Proyecto aplicado a un caso real de tu equipo',
   ],
+};
+
+const INSTRUCTOR = {
+  name: 'Elisa Rivadeneira',
+  role: 'Especialista en Tecnología, Inteligencia Artificial y Automatización de Procesos',
+  bio: [
+    'Soy desarrolladora de software y profesional tecnológica apasionada por transformar la manera en que las personas y las empresas trabajan mediante la inteligencia artificial.',
+    'A lo largo de mi trayectoria he trabajado en desarrollo de software, soluciones empresariales, integración de sistemas y automatización de procesos. Esta experiencia me permite abordar la inteligencia artificial desde una perspectiva práctica: no solo como una herramienta para generar textos, sino como una tecnología capaz de resolver problemas reales dentro de una organización.',
+    'Trabajo con herramientas de IA generativa como Claude, ChatGPT y Gemini, explorando sus posibilidades para optimizar tareas, crear asistentes inteligentes, desarrollar herramientas personalizadas y mejorar los procesos de trabajo.',
+    'En mis capacitaciones trabajo con ejemplos reales, ejercicios prácticos y situaciones propias del entorno empresarial, para que cada participante pueda aplicar lo aprendido directamente en sus actividades profesionales.',
+  ],
+  quote: 'Mi objetivo es que tu equipo termine la capacitación haciendo cosas que antes no sabía que podía hacer con inteligencia artificial.',
 };
 
 const RESULTADOS = [
@@ -83,6 +101,33 @@ const PARA_QUIEN_ES = [
   'Profesionales que quieren ser más productivos con IA',
   'Líderes que buscan resultados reales y medibles',
   'Empresas que quieren implementar IA de forma práctica y segura',
+];
+
+const FAQS = [
+  {
+    q: '¿Qué incluye el precio?',
+    a: 'El Programa Estándar (S/ 600) incluye 3 sesiones grupales, presenciales en tu oficina o virtuales si tu empresa está en otra ciudad. El Programa Completo (S/ 750) incluye 4 sesiones y además la creación de herramientas y asistentes personalizados (artefactos) para tu empresa.',
+  },
+  {
+    q: '¿Cómo se realiza el pago?',
+    a: 'Se coordina directamente por WhatsApp y el pago se realiza por transferencia bancaria.',
+  },
+  {
+    q: '¿Necesitamos tener experiencia previa con inteligencia artificial?',
+    a: 'No. Las sesiones están pensadas para equipos que recién están empezando a usar IA en su trabajo diario.',
+  },
+  {
+    q: '¿Cuántas personas pueden participar por grupo?',
+    a: 'Cada grupo es de máximo 10 personas, para que la capacitación siga siendo práctica y personalizada.',
+  },
+  {
+    q: '¿Las sesiones se adaptan a nuestra empresa?',
+    a: 'Sí. Antes de empezar ajustamos los ejemplos y ejercicios según tu empresa y las áreas de tu equipo que participan en la capacitación.',
+  },
+  {
+    q: '¿Las sesiones son presenciales o virtuales?',
+    a: 'Pueden ser las dos. Si tu empresa lo permite, vamos directamente a tus oficinas. Si está en otra ciudad o departamento, las sesiones se hacen en vivo de forma virtual.',
+  },
 ];
 
 // Animaciones: suaves, rápidas (0.4-0.6s), fade + translateY corto (<=20px), sin rebote.
@@ -121,6 +166,7 @@ function Reveal({ children, className, variants = fadeUp, delay = 0, as: Tag = m
 export default function ClaudeParaEmpresasPage() {
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [openFaq, setOpenFaq] = React.useState<number | null>(0);
   const reduce = useReducedMotion();
 
   React.useEffect(() => {
@@ -216,10 +262,14 @@ export default function ClaudeParaEmpresasPage() {
           <span className={styles.sectionHeadingLine} aria-hidden="true" />
           <span className={styles.sectionHeadingText}>ELIGE EL PROGRAMA PARA TU EQUIPO</span>
         </Reveal>
+        <Reveal variants={fadeUp} className={styles.programsModality}>
+          Presencial en tu oficina o virtual si estás en otra ciudad · Máximo 10 personas por grupo
+        </Reveal>
 
         <div className={styles.programsGrid}>
           <Reveal variants={fadeUp} className={styles.programCard}>
             <h3 className={styles.programTitle}>{PROGRAMA_ESTANDAR.title} –<br />{PROGRAMA_ESTANDAR.sesiones}</h3>
+            <p className={styles.programPrice}>{PROGRAMA_ESTANDAR.price}</p>
             <p className={styles.programDesc}>{PROGRAMA_ESTANDAR.desc}</p>
             <ul className={styles.programList}>
               {PROGRAMA_ESTANDAR.items.map((it) => (
@@ -242,6 +292,7 @@ export default function ClaudeParaEmpresasPage() {
               <Star size={13} fill="currentColor" /> Recomendado
             </motion.div>
             <h3 className={styles.programTitle}>{PROGRAMA_COMPLETO.title} –<br />{PROGRAMA_COMPLETO.sesiones}</h3>
+            <p className={styles.programPrice}>{PROGRAMA_COMPLETO.price}</p>
             <p className={styles.programDesc}>{PROGRAMA_COMPLETO.desc}</p>
             <p className={styles.programNote}>{PROGRAMA_COMPLETO.note}</p>
             <ul className={styles.programList}>
@@ -254,6 +305,9 @@ export default function ClaudeParaEmpresasPage() {
             </a>
           </Reveal>
         </div>
+        <Reveal variants={fadeUp} className={styles.programsFootnote}>
+          Las sesiones se personalizan según tu empresa y las áreas de tu equipo que participan en la capacitación.
+        </Reveal>
       </section>
 
       {/* RESULTADOS */}
@@ -308,6 +362,16 @@ export default function ClaudeParaEmpresasPage() {
         </motion.div>
       </section>
 
+      {/* CTA INTERMEDIO */}
+      <section className={styles.midCta}>
+        <Reveal className={styles.midCtaInner} variants={fadeUp}>
+          <p className={styles.midCtaText}>¿Quieres resultados así en tu equipo?</p>
+          <a href={WA_GENERIC} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
+            Solicitar propuesta personalizada <ArrowRight size={16} />
+          </a>
+        </Reveal>
+      </section>
+
       {/* PARA QUIÉN ES */}
       <section id="para-quien-es" className={styles.quienEsSection}>
         <Reveal className={styles.quienEsImageWrap} variants={fadeOnly}>
@@ -332,6 +396,67 @@ export default function ClaudeParaEmpresasPage() {
         </Reveal>
       </section>
 
+      {/* PREGUNTAS FRECUENTES */}
+      <section id="preguntas" className={styles.section}>
+        <Reveal className={styles.sectionHeading} variants={fadeUp}>
+          <span className={styles.sectionHeadingLine} aria-hidden="true" />
+          <span className={styles.sectionHeadingText}>PREGUNTAS FRECUENTES</span>
+        </Reveal>
+
+        <div className={styles.faqList}>
+          {FAQS.map((f, i) => {
+            const open = openFaq === i;
+            return (
+              <Reveal key={f.q} variants={fadeUp} delay={Math.min(i, 3) * 0.05} className={styles.faqItem}>
+                <button
+                  type="button"
+                  className={styles.faqQuestion}
+                  aria-expanded={open}
+                  onClick={() => setOpenFaq(open ? null : i)}
+                >
+                  <span>{f.q}</span>
+                  <ChevronDown size={18} className={`${styles.faqChevron} ${open ? styles.faqChevronOpen : ''}`} />
+                </button>
+                <div className={`${styles.faqAnswerWrap} ${open ? styles.faqAnswerWrapOpen : ''}`}>
+                  <p className={styles.faqAnswer}>{f.a}</p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* INSTRUCTORA */}
+      <section id="instructora" className={styles.instructorSection}>
+        <Reveal className={styles.instructorPhotoCol} variants={fadeOnly}>
+          <div className={styles.instructorPhotoWrap}>
+            <Image
+              src="/images/claude-para-empresas/instructor/elisa-rivadeneira-oficina.webp"
+              alt="Elisa Rivadeneira, instructora de Claude para Empresas"
+              width={1254}
+              height={1254}
+              className={styles.instructorPhoto}
+              priority={false}
+            />
+          </div>
+        </Reveal>
+        <Reveal className={styles.instructorContent} variants={fadeUp}>
+          <div className={styles.sectionHeading}>
+            <span className={styles.sectionHeadingLine} aria-hidden="true" />
+            <span className={styles.sectionHeadingText}>CONOCE A TU INSTRUCTORA</span>
+          </div>
+          <h3 className={styles.instructorName}>{INSTRUCTOR.name}</h3>
+          <p className={styles.instructorRole}>{INSTRUCTOR.role}</p>
+          {INSTRUCTOR.bio.map((p, i) => (
+            <p key={i} className={styles.instructorBio}>{p}</p>
+          ))}
+          <div className={styles.instructorQuote}>
+            <Quote size={22} className={styles.instructorQuoteIcon} />
+            <p>{INSTRUCTOR.quote}</p>
+          </div>
+        </Reveal>
+      </section>
+
       {/* CTA FINAL */}
       <section className={styles.finalCta}>
         <Reveal className={styles.finalCtaInner} variants={fadeUp}>
@@ -344,6 +469,16 @@ export default function ClaudeParaEmpresasPage() {
           </a>
         </Reveal>
       </section>
+
+      {/* BOTÓN FIJO WHATSAPP (solo mobile) */}
+      <a
+        href={WA_GENERIC}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${styles.mobileStickyBar} ${scrolled ? styles.mobileStickyBarVisible : ''}`}
+      >
+        <MessageCircle size={18} /> Solicitar propuesta por WhatsApp
+      </a>
 
       {/* FOOTER */}
       <footer className={styles.footer}>
