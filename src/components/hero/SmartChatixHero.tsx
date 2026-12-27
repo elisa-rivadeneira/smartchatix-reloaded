@@ -8,7 +8,7 @@ import LaptopShowcase from './LaptopShowcase';
 const BENEFITS = [
   { icon: Bot, label: 'Agentes IA' },
   { icon: Workflow, label: 'Automatización' },
-  { icon: Code2, label: 'Software a medida' },
+  { icon: Code2, label: 'Software a medida', href: '/desarrollo-de-software' },
 ];
 
 export default function SmartChatixHero() {
@@ -152,12 +152,19 @@ export default function SmartChatixHero() {
             </div>
 
             <div className="hero-benefits" style={benefitsRowStyle}>
-              {BENEFITS.map(({ icon: Icon, label }) => (
-                <span key={label} style={benefitItemStyle}>
-                  <Icon size={16} color="#8B9BC7" />
-                  {label}
-                </span>
-              ))}
+              {BENEFITS.map(({ icon: Icon, label, href }) =>
+                href ? (
+                  <Link key={label} href={href} style={{ ...benefitItemStyle, textDecoration: 'none' }}>
+                    <Icon size={16} color="#8B9BC7" />
+                    {label}
+                  </Link>
+                ) : (
+                  <span key={label} style={benefitItemStyle}>
+                    <Icon size={16} color="#8B9BC7" />
+                    {label}
+                  </span>
+                )
+              )}
             </div>
           </div>
 

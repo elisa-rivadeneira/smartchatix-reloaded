@@ -13,6 +13,7 @@ type StaticRoute = {
 
 const STATIC_ROUTES: StaticRoute[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
+  { path: '/desarrollo-de-software', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/nosotros', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/claude-para-empresas', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/english-master-coach', priority: 0.9, changeFrequency: 'weekly' },
