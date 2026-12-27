@@ -63,20 +63,22 @@ const BUILD_ITEMS = [
 
 const PROJECTS = [
   {
-    title: 'Sistema de gestión de licitaciones públicas (SEACE) con IA',
+    title: 'Gestor documentario y de contratos para mantenimiento de infraestructura pública',
     status: 'Plataforma completa y funcional',
-    desc: 'Sigue las licitaciones del Estado peruano de principio a fin, para que un equipo de ventas no tenga que revisar el portal SEACE manualmente todos los días.',
+    image: '/images/proyectos/nemaec-seguimiento-liquidacion.png',
+    desc: 'Lleva el expediente completo de contratos de mantenimiento de infraestructura policial de principio a fin, para que el equipo a cargo no tenga que armar el seguimiento a mano en hojas de cálculo.',
     items: [
-      'Sincronización automática con el portal SEACE',
-      'La IA lee los términos de referencia y recomienda si conviene participar',
-      'Genera los documentos y declaraciones juradas requeridas',
-      'Firma digital de los documentos',
-      'Seguimiento tipo tablero, desde "por revisar" hasta "presentado"',
+      'Seguimiento del expediente de cada contrato: actas de conformidad, informes de ampliación, adendas y liquidación final, sede por sede',
+      'Redacción de cartas y oficios oficiales asistida por IA',
+      'Bandeja centralizada de correspondencia (cartas, oficios, cartas recibidas)',
+      'Vista en tiempo real de montos pagados y estado de cada expediente',
+      'Acceso de solo lectura para consulta externa; edición restringida a usuarios autorizados',
     ],
   },
   {
     title: 'Risun — app de taxis para Juliaca',
     status: 'Por publicarse en Google Play',
+    image: '/images/proyectos/risun-pedir-viaje.webp',
     desc: 'Una app de transporte pensada para Juliaca, con apps separadas para pasajeros y conductores.',
     items: [
       'App para pasajeros',
@@ -273,7 +275,7 @@ export default function DesarrolloDeSoftwarePage() {
           {PROJECTS.map((p) => (
             <Reveal key={p.title} variants={fadeUp} className={styles.projectCard}>
               <div className={styles.projectImageWrap}>
-                <p className={styles.projectImagePlaceholder}>[ Captura pendiente ]</p>
+                <img src={p.image} alt={p.title} className={styles.projectImage} />
               </div>
               <span className={styles.projectStatus}>{p.status}</span>
               <h3 className={styles.projectTitle}>{p.title}</h3>
